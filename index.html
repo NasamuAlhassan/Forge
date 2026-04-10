@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Forge — Smart Timetable</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════════════════ SPLASH / ONBOARDING ════════════════════ -->
+  <section id="screen-splash" class="screen active">
+    <div class="splash-bg">
+      <div class="splash-orb orb1"></div>
+      <div class="splash-orb orb2"></div>
+      <div class="splash-orb orb3"></div>
+    </div>
+    <div class="splash-content">
+      <div class="logo-wrap">
+        <div class="logo-icon">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M8 32 L20 8 L32 32" stroke="#0A84FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M13 22 L27 22" stroke="#34C759" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="18" stroke="#0A84FF" stroke-width="1.5" stroke-dasharray="4 3"/>
+          </svg>
+        </div>
+        <h1 class="logo-text">Forge</h1>
+      </div>
+      <p class="tagline">Speak. Scan. Forge Your Day.</p>
+      <p class="splash-sub">Your intelligent timetable that adapts to your life</p>
+
+      <div class="onboard-buttons">
+        <button class="btn-primary onboard-btn" onclick="showScreen('screen-home')">
+          <span class="btn-icon">🏠</span> Continue with Demo
+        </button>
+        <div class="onboard-alt-row">
+          <button class="btn-card-small" onclick="showScreen('screen-inputs')">
+            <span class="icon-lg">🎙️</span>
+            <span>Voice Input</span>
+          </button>
+          <button class="btn-card-small" onclick="showScreen('screen-inputs')">
+            <span class="icon-lg">📷</span>
+            <span>Scan</span>
+          </button>
+          <button class="btn-card-small" onclick="showScreen('screen-inputs')">
+            <span class="icon-lg">✏️</span>
+            <span>Manual</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="splash-footer">
+        <span class="version-badge">v2.0 · Powered by AI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ HOME DASHBOARD ════════════════════ -->
+  <section id="screen-home" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+          <span id="theme-icon">☀️</span>
+        </button>
+        <div class="week-label" id="week-label">Week of Apr 7</div>
+      </div>
+      <button class="btn-generate-top" onclick="showScreen('screen-ai-result')">
+        ⚡ AI Timetable
+      </button>
+    </div>
+
+    <div class="screen-scroll">
+      <div class="greeting-row">
+        <div>
+          <h2 class="greeting-text">Good morning, Alex 👋</h2>
+          <p class="greeting-date" id="home-date">Thursday, April 10</p>
+        </div>
+        <div class="avatar-circle">A</div>
+      </div>
+
+      <!-- Energy meter -->
+      <div class="energy-card card">
+        <div class="energy-header">
+          <span class="card-label">Today's Energy</span>
+          <span class="energy-val">72%</span>
+        </div>
+        <div class="energy-bar-bg">
+          <div class="energy-bar-fill" style="width:72%"></div>
+        </div>
+        <div class="energy-tags">
+          <span class="tag tag-blue">😴 Sleep: 7h planned</span>
+          <span class="tag tag-green">📚 Study: 4h</span>
+          <span class="tag tag-orange">🎯 Focus: Active</span>
+        </div>
+      </div>
+
+      <!-- Today's events -->
+      <div class="section-header">
+        <span>Today's Schedule</span>
+        <button class="link-btn" onclick="showScreen('screen-day')">See all →</button>
+      </div>
+      <div class="today-events" id="today-events">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Next reminder -->
+      <div class="reminder-card card">
+        <div class="reminder-icon">⏰</div>
+        <div class="reminder-body">
+          <div class="reminder-title">Next: Data Structures</div>
+          <div class="reminder-time">Starts in 45 minutes • Room 204</div>
+        </div>
+        <button class="btn-sm-blue">View</button>
+      </div>
+
+      <!-- Stats row -->
+      <div class="stats-row">
+        <div class="stat-card card">
+          <div class="stat-val">4h</div>
+          <div class="stat-lbl">Study Today</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-val">7h</div>
+          <div class="stat-lbl">Sleep Plan</div>
+        </div>
+        <div class="stat-card card">
+          <div class="stat-val">3</div>
+          <div class="stat-lbl">Tasks Done</div>
+        </div>
+      </div>
+
+      <!-- Big Generate Card -->
+      <div class="generate-card card gradient-card" onclick="showScreen('screen-ai-result')">
+        <div class="generate-card-inner">
+          <div>
+            <div class="generate-title">Generate Smart Timetable</div>
+            <div class="generate-sub">AI creates 2–3 optimized weekly versions</div>
+          </div>
+          <div class="generate-arrow">→</div>
+        </div>
+        <div class="generate-tags">
+          <span class="g-tag">⚡ Balanced Energy</span>
+          <span class="g-tag">🧠 Intense Focus</span>
+          <span class="g-tag">🔥 Deep Work</span>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="section-header"><span>Quick Actions</span></div>
+      <div class="quick-actions">
+        <button class="qa-btn" onclick="showScreen('screen-calendar')">
+          <span class="qa-icon">📅</span><span>Calendar</span>
+        </button>
+        <button class="qa-btn" onclick="showScreen('screen-priorities')">
+          <span class="qa-icon">🎯</span><span>Priorities</span>
+        </button>
+        <button class="qa-btn" onclick="showScreen('screen-inputs')">
+          <span class="qa-icon">➕</span><span>Add Event</span>
+        </button>
+        <button class="qa-btn" onclick="showScreen('screen-settings')">
+          <span class="qa-icon">⚙️</span><span>Settings</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ════════════════════ MAIN CALENDAR VIEW ════════════════════ -->
+  <section id="screen-calendar" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn back-btn" onclick="showScreen('screen-home')">←</button>
+        <div class="week-label" id="cal-week-label">Apr 7 – 13</div>
+      </div>
+      <div class="top-bar-right">
+        <button class="btn-sm-outline" id="cal-toggle-btn" onclick="toggleCalMode()">AI View</button>
+        <button class="icon-btn" onclick="toggleTheme()">
+          <span id="theme-icon-2">☀️</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="cal-wrap">
+      <!-- Day selector -->
+      <div class="day-selector" id="day-selector">
+        <!-- Generated by JS -->
+      </div>
+
+      <!-- Week nav arrows -->
+      <div class="week-nav">
+        <button class="week-arrow" id="prev-week" onclick="calPrevWeek()">‹</button>
+        <div class="cal-mode-label" id="cal-mode-label">Baseline Schedule</div>
+        <button class="week-arrow" id="next-week" onclick="calNextWeek()">›</button>
+      </div>
+
+      <!-- Time grid -->
+      <div class="time-grid-wrap">
+        <div class="time-labels" id="time-labels"><!-- JS --></div>
+        <div class="cal-columns" id="cal-columns"><!-- JS --></div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item active" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+
+    <!-- Event Detail Modal -->
+    <div class="modal-overlay" id="event-modal" style="display:none" onclick="closeEventModal(event)">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div class="modal-dot" id="modal-dot"></div>
+          <h3 id="modal-title">Event Title</h3>
+          <button class="icon-btn" onclick="closeEventModal()">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-row"><span>🕐</span><span id="modal-time">9:00 – 10:30</span></div>
+          <div class="modal-row"><span>📍</span><span id="modal-location">Room 204</span></div>
+          <div class="modal-row"><span>🏷️</span><span id="modal-type">Class</span></div>
+          <div class="modal-row"><span>🔁</span><span id="modal-recur">Weekly</span></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-sm-outline" onclick="closeEventModal()">Cancel</button>
+          <button class="btn-sm-blue">Edit Event</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════ INPUT METHODS ════════════════════ -->
+  <section id="screen-inputs" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn back-btn" onclick="showScreen('screen-home')">←</button>
+        <h2 class="screen-title">Add Events</h2>
+      </div>
+    </div>
+
+    <div class="screen-scroll">
+      <!-- Voice -->
+      <div class="input-card card" id="voice-card">
+        <div class="input-card-header">
+          <div class="input-icon-wrap input-blue">🎙️</div>
+          <div>
+            <div class="input-card-title">Voice Recorder</div>
+            <div class="input-card-sub">Speak your schedule naturally</div>
+          </div>
+        </div>
+        <button class="record-btn" id="record-btn" onclick="toggleRecord()">
+          <span class="record-ring"></span>
+          <span id="record-label">Tap to Record</span>
+        </button>
+        <div class="voice-hint">"Add study session, Monday 3pm to 5pm, Calculus"</div>
+        <div class="voice-transcript" id="voice-transcript" style="display:none">
+          <span class="transcript-label">Detected:</span>
+          <span id="transcript-text"></span>
+        </div>
+        <div class="input-divider">or</div>
+        <label class="upload-btn-outline">
+          <span>📂 Upload Voice Note</span>
+          <input type="file" accept="audio/*" style="display:none" />
+        </label>
+      </div>
+
+      <!-- Vision / Document -->
+      <div class="input-card card">
+        <div class="input-card-header">
+          <div class="input-icon-wrap input-purple">📷</div>
+          <div>
+            <div class="input-card-title">Scan / Upload Document</div>
+            <div class="input-card-sub">Image, PDF, Excel, or Word</div>
+          </div>
+        </div>
+        <div class="upload-zone" id="upload-zone" 
+             ondrop="handleFileDrop(event)" 
+             ondragover="event.preventDefault()"
+             onclick="document.getElementById('file-input').click()">
+          <span class="upload-zone-icon">📤</span>
+          <span>Drag & drop or tap to upload</span>
+          <span class="upload-hint">Supports: JPG, PNG, PDF, XLSX, DOCX</span>
+          <input type="file" id="file-input" accept="image/*,.pdf,.xlsx,.docx" style="display:none" onchange="handleFileSelect(event)" />
+        </div>
+        <div id="upload-preview" style="display:none" class="upload-preview">
+          <span id="upload-filename"></span>
+          <button onclick="clearUpload()" class="icon-btn">✕</button>
+        </div>
+        <!-- AI Scanner endpoint placeholder -->
+        <div class="ai-endpoint-note">
+          🤖 <strong>AI Vision Endpoint:</strong> <code>/api/ai/scan-document</code>
+          <span class="endpoint-badge">Placeholder</span>
+        </div>
+      </div>
+
+      <!-- Manual Entry -->
+      <div class="input-card card">
+        <div class="input-card-header">
+          <div class="input-icon-wrap input-green">✏️</div>
+          <div>
+            <div class="input-card-title">Manual Entry</div>
+            <div class="input-card-sub">Add or edit events directly</div>
+          </div>
+        </div>
+        <form class="manual-form" onsubmit="submitManualEvent(event)">
+          <div class="form-group">
+            <label>Event Title</label>
+            <input type="text" placeholder="e.g. Calculus Study Session" class="form-input" id="ev-title" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Date</label>
+              <input type="date" class="form-input" id="ev-date" />
+            </div>
+            <div class="form-group">
+              <label>Type</label>
+              <select class="form-input" id="ev-type">
+                <option value="class">Class</option>
+                <option value="study">Study</option>
+                <option value="meal">Meal</option>
+                <option value="sleep">Sleep</option>
+                <option value="travel">Travel</option>
+                <option value="personal">Personal</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Start Time</label>
+              <input type="time" class="form-input" id="ev-start" />
+            </div>
+            <div class="form-group">
+              <label>End Time</label>
+              <input type="time" class="form-input" id="ev-end" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Location (optional)</label>
+            <input type="text" placeholder="Room 204 / Online" class="form-input" id="ev-location" />
+          </div>
+          <div class="form-group">
+            <label>Repeat On Days</label>
+            <div class="day-checkboxes">
+              <label class="day-check"><input type="checkbox" value="Mon" />Mon</label>
+              <label class="day-check"><input type="checkbox" value="Tue" />Tue</label>
+              <label class="day-check"><input type="checkbox" value="Wed" />Wed</label>
+              <label class="day-check"><input type="checkbox" value="Thu" />Thu</label>
+              <label class="day-check"><input type="checkbox" value="Fri" />Fri</label>
+              <label class="day-check"><input type="checkbox" value="Sat" />Sat</label>
+              <label class="day-check"><input type="checkbox" value="Sun" />Sun</label>
+            </div>
+          </div>
+          <div class="form-row form-row-space">
+            <label class="toggle-label">
+              <span>All Day</span>
+              <div class="toggle-switch" onclick="toggleAllDay(this)">
+                <div class="toggle-knob"></div>
+              </div>
+            </label>
+            <button type="button" class="btn-sm-outline" onclick="copyToAllWeeks()">📋 Copy to all weeks</button>
+          </div>
+          <button type="submit" class="btn-primary">Add Event</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item active" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ════════════════════ PRIORITY SETUP ════════════════════ -->
+  <section id="screen-priorities" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn back-btn" onclick="showScreen('screen-home')">←</button>
+        <h2 class="screen-title">Priorities</h2>
+      </div>
+      <button class="btn-sm-blue" onclick="addSubject()">+ Add</button>
+    </div>
+
+    <div class="screen-scroll">
+      <div class="priority-hint card">
+        <span class="priority-hint-icon">🧠</span>
+        <span>Weakest areas automatically get more scheduled time in your AI timetable</span>
+      </div>
+
+      <div class="priority-list" id="priority-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Add Subject Form (hidden by default) -->
+      <div id="add-subject-form" class="add-subject-card card" style="display:none">
+        <h3>New Subject / Topic</h3>
+        <div class="form-group">
+          <label>Name</label>
+          <input type="text" class="form-input" id="new-subject-name" placeholder="e.g. Linear Algebra" />
+        </div>
+        <div class="form-group">
+          <label>Reason / Notes</label>
+          <input type="text" class="form-input" id="new-subject-reason" placeholder="Why it needs attention" />
+        </div>
+        <div class="form-row">
+          <button class="btn-sm-outline" onclick="cancelAddSubject()">Cancel</button>
+          <button class="btn-sm-blue" onclick="saveNewSubject()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item active" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ════════════════════ AI SCHEDULER RESULT ════════════════════ -->
+  <section id="screen-ai-result" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn back-btn" onclick="showScreen('screen-home')">←</button>
+        <h2 class="screen-title">AI Timetable Versions</h2>
+      </div>
+      <button class="btn-sm-outline" onclick="regenerateAI()" id="regen-btn">↺ Regen</button>
+    </div>
+
+    <div class="screen-scroll" id="ai-results-scroll">
+      <!-- AI endpoint note -->
+      <div class="ai-endpoint-note card-note">
+        🤖 <strong>AI Scheduler Endpoint:</strong> <code>/api/ai/generate-timetable</code>
+        <span class="endpoint-badge">Dify / Langflow</span>
+      </div>
+
+      <!-- Loading state -->
+      <div id="ai-loading" style="display:none" class="ai-loading">
+        <div class="ai-spinner"></div>
+        <p>Generating optimized timetables…</p>
+      </div>
+
+      <!-- Version cards -->
+      <div class="ai-versions" id="ai-versions">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item active" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ════════════════════ SINGLE DAY VIEW ════════════════════ -->
+  <section id="screen-day" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn back-btn" onclick="showScreen('screen-calendar')">←</button>
+        <div>
+          <h2 class="screen-title" id="day-title">Thursday, Apr 10</h2>
+          <div class="day-subtitle">Detailed Timeline</div>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="icon-btn" onclick="prevDay()">‹</button>
+        <button class="icon-btn" onclick="nextDay()">›</button>
+      </div>
+    </div>
+
+    <div class="screen-scroll">
+      <div class="day-stats-row">
+        <div class="day-stat">
+          <span class="day-stat-val" id="day-study-hours">4h</span>
+          <span class="day-stat-lbl">Study</span>
+        </div>
+        <div class="day-stat">
+          <span class="day-stat-val" id="day-free-hours">3h</span>
+          <span class="day-stat-lbl">Free</span>
+        </div>
+        <div class="day-stat">
+          <span class="day-stat-val" id="day-events-count">6</span>
+          <span class="day-stat-lbl">Events</span>
+        </div>
+      </div>
+
+      <div class="timeline" id="timeline">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ════════════════════ SETTINGS ════════════════════ -->
+  <section id="screen-settings" class="screen">
+    <div class="top-bar">
+      <div class="top-bar-left">
+        <button class="icon-btn back-btn" onclick="showScreen('screen-home')">←</button>
+        <h2 class="screen-title">Settings</h2>
+      </div>
+    </div>
+
+    <div class="screen-scroll">
+      <div class="settings-section">
+        <div class="settings-section-label">Profile</div>
+        <div class="settings-profile card">
+          <div class="settings-avatar">A</div>
+          <div>
+            <div class="settings-name">Alex Johnson</div>
+            <div class="settings-email">alex@university.edu</div>
+          </div>
+          <button class="btn-sm-outline">Edit</button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Appearance</div>
+        <div class="settings-list card">
+          <div class="settings-item">
+            <span>🌙 Dark Mode</span>
+            <div class="toggle-switch" id="dark-toggle" onclick="toggleTheme()">
+              <div class="toggle-knob on"></div>
+            </div>
+          </div>
+          <div class="settings-item">
+            <span>🎨 Accent Color</span>
+            <div class="color-swatches">
+              <div class="swatch active" style="background:#0A84FF" onclick="setAccent('#0A84FF', this)"></div>
+              <div class="swatch" style="background:#34C759" onclick="setAccent('#34C759', this)"></div>
+              <div class="swatch" style="background:#FF9F0A" onclick="setAccent('#FF9F0A', this)"></div>
+              <div class="swatch" style="background:#FF375F" onclick="setAccent('#FF375F', this)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Focus & Notifications</div>
+        <div class="settings-list card">
+          <div class="settings-item">
+            <span>🔕 Auto Do Not Disturb</span>
+            <div class="toggle-switch toggled" id="dnd-toggle" onclick="this.classList.toggle('toggled')">
+              <div class="toggle-knob"></div>
+            </div>
+          </div>
+          <div class="settings-item">
+            <span>📵 Social Media Block</span>
+            <select class="form-input form-input-sm">
+              <option>Light</option>
+              <option selected>Medium</option>
+              <option>Strict</option>
+            </select>
+          </div>
+          <div class="settings-item">
+            <span>⏰ Reminder Time</span>
+            <select class="form-input form-input-sm">
+              <option>10 min</option>
+              <option selected>20 min</option>
+              <option>30 min</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Sleep Preferences</div>
+        <div class="settings-list card">
+          <div class="settings-item">
+            <span>🌙 Bedtime</span>
+            <input type="time" class="form-input form-input-sm" value="23:00" />
+          </div>
+          <div class="settings-item">
+            <span>☀️ Wake Time</span>
+            <input type="time" class="form-input form-input-sm" value="06:30" />
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">Export</div>
+        <div class="export-buttons">
+          <button class="export-btn" onclick="exportData('pdf')">
+            <span>📄</span> Export PDF
+          </button>
+          <button class="export-btn" onclick="exportData('xlsx')">
+            <span>📊</span> Export XLSX
+          </button>
+          <button class="export-btn" onclick="exportData('docx')">
+            <span>📝</span> Export Word
+          </button>
+        </div>
+      </div>
+
+      <div class="settings-section">
+        <div class="settings-section-label">About</div>
+        <div class="settings-list card">
+          <div class="settings-item">
+            <span>📱 Version</span>
+            <span class="settings-val">2.0.0</span>
+          </div>
+          <div class="settings-item">
+            <span>🤖 AI Engine</span>
+            <span class="settings-val">Dify / Langflow</span>
+          </div>
+          <div class="settings-item">
+            <span>☁️ Backend</span>
+            <span class="settings-val">Firebase</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="showScreen('screen-home')" data-screen="screen-home">
+        <span class="nav-icon">🏠</span><span class="nav-label">Home</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-calendar')" data-screen="screen-calendar">
+        <span class="nav-icon">📅</span><span class="nav-label">Calendar</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-inputs')" data-screen="screen-inputs">
+        <span class="nav-icon">➕</span><span class="nav-label">Inputs</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-priorities')" data-screen="screen-priorities">
+        <span class="nav-icon">🎯</span><span class="nav-label">Priorities</span>
+      </button>
+      <button class="nav-item" onclick="showScreen('screen-ai-result')" data-screen="screen-ai-result">
+        <span class="nav-icon">⚡</span><span class="nav-label">AI</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- ════════════ TOAST NOTIFICATION ════════════ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
